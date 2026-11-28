@@ -1,0 +1,954 @@
+{
+  "backend": {
+    "name": "github",
+    "repo": "hilalshah188/bhsssanzipora",
+    "branch": "main",
+    "base_url": "https://api.netlify.com",
+    "auth_endpoint": "auth"
+  },
+  "media_folder": "uploads/cms",
+  "public_folder": "/uploads/cms",
+  "publish_mode": "simple",
+  "locale": "en",
+  "show_preview_links": false,
+  "editor": {
+    "preview": false
+  },
+  "collections": [
+    {
+      "name": "notices",
+      "label": "Notice Board",
+      "description": "Add notices, dates and optional PDF attachments. Remove outdated notices using the list controls.",
+      "files": [
+        {
+          "name": "notices",
+          "label": "Manage Notice Board",
+          "file": "content/cms/notices.json",
+          "format": "json",
+          "fields": [
+            {
+              "label": "Notices",
+              "name": "items",
+              "widget": "list",
+              "fields": [
+                {
+                  "label": "Title",
+                  "name": "title",
+                  "widget": "string"
+                },
+                {
+                  "label": "Date",
+                  "name": "date",
+                  "widget": "datetime",
+                  "required": false,
+                  "date_format": "YYYY-MM-DD",
+                  "time_format": false,
+                  "format": "YYYY-MM-DD"
+                },
+                {
+                  "label": "Category",
+                  "name": "category",
+                  "widget": "select",
+                  "options": [
+                    "General",
+                    "Admissions",
+                    "Examinations",
+                    "Practical examinations",
+                    "School circular",
+                    "Holiday",
+                    "Other"
+                  ]
+                },
+                {
+                  "label": "Description (plain text)",
+                  "name": "description",
+                  "widget": "text",
+                  "required": false
+                },
+                {
+                  "label": "Upload PDF (public document only)",
+                  "name": "pdf",
+                  "widget": "file",
+                  "required": false
+                },
+                {
+                  "label": "Upload image",
+                  "name": "image",
+                  "widget": "image",
+                  "required": false
+                },
+                {
+                  "label": "Image description for accessibility",
+                  "name": "alt",
+                  "widget": "string",
+                  "required": false
+                },
+                {
+                  "label": "External link (https://)",
+                  "name": "link",
+                  "widget": "string",
+                  "required": false
+                }
+              ],
+              "required": false,
+              "summary": "{{fields.title}}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "materials",
+      "label": "Study Materials, Syllabus & Papers",
+      "description": "Choose the class, type and subject; upload a PDF or add a trusted link. Materials also appear in Downloads.",
+      "files": [
+        {
+          "name": "materials",
+          "label": "Manage Study Materials, Syllabus & Papers",
+          "file": "content/cms/materials.json",
+          "format": "json",
+          "fields": [
+            {
+              "label": "Learning resources",
+              "name": "items",
+              "widget": "list",
+              "fields": [
+                {
+                  "label": "Title",
+                  "name": "title",
+                  "widget": "string"
+                },
+                {
+                  "label": "Class",
+                  "name": "class",
+                  "widget": "select",
+                  "options": [
+                    "VI",
+                    "VII",
+                    "VIII",
+                    "IX",
+                    "X",
+                    "XI",
+                    "XII"
+                  ]
+                },
+                {
+                  "label": "Subject",
+                  "name": "subject",
+                  "widget": "string"
+                },
+                {
+                  "label": "Type",
+                  "name": "category",
+                  "widget": "select",
+                  "options": [
+                    "Study notes",
+                    "Syllabus",
+                    "Previous-year papers",
+                    "Model papers",
+                    "Practical notes",
+                    "Worksheets",
+                    "Assignments",
+                    "Textbooks",
+                    "Other"
+                  ]
+                },
+                {
+                  "label": "Description (plain text)",
+                  "name": "description",
+                  "widget": "text",
+                  "required": false
+                },
+                {
+                  "label": "Upload PDF (public document only)",
+                  "name": "pdf",
+                  "widget": "file",
+                  "required": false
+                },
+                {
+                  "label": "External link (https://)",
+                  "name": "link",
+                  "widget": "string",
+                  "required": false
+                },
+                {
+                  "label": "Upload image",
+                  "name": "image",
+                  "widget": "image",
+                  "required": false
+                },
+                {
+                  "label": "Image description for accessibility",
+                  "name": "alt",
+                  "widget": "string",
+                  "required": false
+                }
+              ],
+              "required": false,
+              "summary": "{{fields.title}}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "results",
+      "label": "Academic Results & Enrolment",
+      "description": "Edit the existing result cards and posters. Keep class, session and figures accurate. Do not upload confidential individual records.",
+      "files": [
+        {
+          "name": "results",
+          "label": "Manage Academic Results & Enrolment",
+          "file": "content/cms/results.json",
+          "format": "json",
+          "fields": [
+            {
+              "label": "Current result cards",
+              "name": "items",
+              "widget": "list",
+              "fields": [
+                {
+                  "label": "Class",
+                  "name": "class",
+                  "widget": "select",
+                  "options": [
+                    "X",
+                    "XI",
+                    "XII"
+                  ]
+                },
+                {
+                  "label": "Session / year",
+                  "name": "session",
+                  "widget": "string"
+                },
+                {
+                  "label": "Main figure (e.g. 90% or 17)",
+                  "name": "headline",
+                  "widget": "string"
+                },
+                {
+                  "label": "Details (students, distinctions or merit entries)",
+                  "name": "description",
+                  "widget": "text"
+                },
+                {
+                  "label": "Highest score (include %)",
+                  "name": "highest",
+                  "widget": "string",
+                  "required": false
+                },
+                {
+                  "label": "Result poster",
+                  "name": "image",
+                  "widget": "image",
+                  "required": false
+                },
+                {
+                  "label": "Poster description",
+                  "name": "alt",
+                  "widget": "string",
+                  "required": false
+                },
+                {
+                  "label": "Poster caption",
+                  "name": "caption",
+                  "widget": "string",
+                  "required": false
+                },
+                {
+                  "label": "Upload PDF (public document only)",
+                  "name": "pdf",
+                  "widget": "file",
+                  "required": false
+                }
+              ],
+              "required": false,
+              "summary": "Class {{fields.class}} — {{fields.session}}"
+            },
+            {
+              "label": "Enrolment in 2023",
+              "name": "baseline",
+              "widget": "number",
+              "value_type": "int",
+              "min": 1
+            },
+            {
+              "label": "Current enrolment",
+              "name": "enrolment",
+              "widget": "number",
+              "value_type": "int",
+              "min": 0
+            },
+            {
+              "label": "Current enrolment date (e.g. November 2026)",
+              "name": "enrolment_date",
+              "widget": "string"
+            },
+            {
+              "label": "Current enrolment year",
+              "name": "enrolment_year",
+              "widget": "number",
+              "value_type": "int",
+              "min": 1964,
+              "max": 2100
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "media",
+      "label": "Photo Gallery & Videos",
+      "description": "Upload approved school photos or paste Facebook/YouTube HTTPS links. Add a clear caption and image description.",
+      "files": [
+        {
+          "name": "media",
+          "label": "Manage Photo Gallery & Videos",
+          "file": "content/cms/media.json",
+          "format": "json",
+          "fields": [
+            {
+              "label": "Gallery items",
+              "name": "items",
+              "widget": "list",
+              "fields": [
+                {
+                  "label": "Title",
+                  "name": "title",
+                  "widget": "string"
+                },
+                {
+                  "label": "Date",
+                  "name": "date",
+                  "widget": "datetime",
+                  "required": false,
+                  "date_format": "YYYY-MM-DD",
+                  "time_format": false,
+                  "format": "YYYY-MM-DD"
+                },
+                {
+                  "label": "Category",
+                  "name": "category",
+                  "widget": "select",
+                  "options": [
+                    "Campus",
+                    "School events",
+                    "Sports",
+                    "Academics",
+                    "Vocational education",
+                    "Community",
+                    "Other"
+                  ]
+                },
+                {
+                  "label": "Upload image",
+                  "name": "image",
+                  "widget": "image",
+                  "required": false
+                },
+                {
+                  "label": "Image description for accessibility",
+                  "name": "alt",
+                  "widget": "string",
+                  "required": false
+                },
+                {
+                  "label": "Description (plain text)",
+                  "name": "description",
+                  "widget": "text",
+                  "required": false
+                },
+                {
+                  "label": "External link (https://)",
+                  "name": "link",
+                  "widget": "string",
+                  "required": false
+                }
+              ],
+              "required": false,
+              "summary": "{{fields.title}}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "news",
+      "label": "News, Events & Achievements",
+      "description": "Add reports and event pictures; select where to display them in addition to the News page.",
+      "files": [
+        {
+          "name": "news",
+          "label": "Manage News, Events & Achievements",
+          "file": "content/cms/news.json",
+          "format": "json",
+          "fields": [
+            {
+              "label": "News and events",
+              "name": "items",
+              "widget": "list",
+              "fields": [
+                {
+                  "label": "Title",
+                  "name": "title",
+                  "widget": "string"
+                },
+                {
+                  "label": "Date",
+                  "name": "date",
+                  "widget": "datetime",
+                  "required": false,
+                  "date_format": "YYYY-MM-DD",
+                  "time_format": false,
+                  "format": "YYYY-MM-DD"
+                },
+                {
+                  "label": "Category",
+                  "name": "category",
+                  "widget": "select",
+                  "options": [
+                    "School news",
+                    "Achievements",
+                    "Sports",
+                    "Vocational education",
+                    "Academic events",
+                    "Community",
+                    "Exposure visit",
+                    "Other"
+                  ]
+                },
+                {
+                  "label": "Additional display page",
+                  "name": "page",
+                  "widget": "select",
+                  "options": [
+                    {
+                      "label": "News only",
+                      "value": "/news/"
+                    },
+                    {
+                      "label": "Achievements",
+                      "value": "/achievements/"
+                    },
+                    {
+                      "label": "Calendar",
+                      "value": "/calendar/"
+                    },
+                    {
+                      "label": "Milestones",
+                      "value": "/milestones/"
+                    },
+                    {
+                      "label": "Student life",
+                      "value": "/student-life/"
+                    },
+                    {
+                      "label": "PM SHRI",
+                      "value": "/pm-shri/"
+                    }
+                  ]
+                },
+                {
+                  "label": "Description (plain text)",
+                  "name": "description",
+                  "widget": "text",
+                  "required": false
+                },
+                {
+                  "label": "Upload image",
+                  "name": "image",
+                  "widget": "image",
+                  "required": false
+                },
+                {
+                  "label": "Image description for accessibility",
+                  "name": "alt",
+                  "widget": "string",
+                  "required": false
+                },
+                {
+                  "label": "Upload PDF (public document only)",
+                  "name": "pdf",
+                  "widget": "file",
+                  "required": false
+                },
+                {
+                  "label": "External link (https://)",
+                  "name": "link",
+                  "widget": "string",
+                  "required": false
+                }
+              ],
+              "required": false,
+              "summary": "{{fields.title}}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "downloads",
+      "label": "PDF Downloads & Examination Documents",
+      "description": "Add public PDFs and circulars. Choose Examination documents to also show on the Examinations page.",
+      "files": [
+        {
+          "name": "downloads",
+          "label": "Manage PDF Downloads & Examination Documents",
+          "file": "content/cms/downloads.json",
+          "format": "json",
+          "fields": [
+            {
+              "label": "Public documents",
+              "name": "items",
+              "widget": "list",
+              "fields": [
+                {
+                  "label": "Title",
+                  "name": "title",
+                  "widget": "string"
+                },
+                {
+                  "label": "Date",
+                  "name": "date",
+                  "widget": "datetime",
+                  "required": false,
+                  "date_format": "YYYY-MM-DD",
+                  "time_format": false,
+                  "format": "YYYY-MM-DD"
+                },
+                {
+                  "label": "Type",
+                  "name": "category",
+                  "widget": "select",
+                  "options": [
+                    "General document",
+                    "Examination documents",
+                    "Date sheet",
+                    "Admission form",
+                    "Other"
+                  ]
+                },
+                {
+                  "label": "Description (plain text)",
+                  "name": "description",
+                  "widget": "text",
+                  "required": false
+                },
+                {
+                  "label": "Upload PDF (public document only)",
+                  "name": "pdf",
+                  "widget": "file",
+                  "required": false
+                },
+                {
+                  "label": "External link (https://)",
+                  "name": "link",
+                  "widget": "string",
+                  "required": false
+                }
+              ],
+              "required": false,
+              "summary": "{{fields.title}}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "pages",
+      "label": "Edit Any Page & Add Sections",
+      "description": "Select a page, change its heading, introduction or main photo, or add new text, photos and PDFs. Leave optional fields blank to keep existing content. One page-edit entry per page.",
+      "files": [
+        {
+          "name": "pages",
+          "label": "Manage Edit Any Page & Add Sections",
+          "file": "content/cms/pages.json",
+          "format": "json",
+          "fields": [
+            {
+              "label": "Page edits",
+              "name": "items",
+              "widget": "list",
+              "fields": [
+                {
+                  "label": "Choose website page",
+                  "name": "page",
+                  "widget": "select",
+                  "options": [
+                    {
+                      "label": "School profile",
+                      "value": "/about/"
+                    },
+                    {
+                      "label": "Academic excellence",
+                      "value": "/academic-excellence/"
+                    },
+                    {
+                      "label": "Academics",
+                      "value": "/academics/"
+                    },
+                    {
+                      "label": "Middle school",
+                      "value": "/academics/middle/"
+                    },
+                    {
+                      "label": "Secondary school",
+                      "value": "/academics/secondary/"
+                    },
+                    {
+                      "label": "Senior secondary school",
+                      "value": "/academics/senior-secondary/"
+                    },
+                    {
+                      "label": "Accessibility statement",
+                      "value": "/accessibility/"
+                    },
+                    {
+                      "label": "Achievements",
+                      "value": "/achievements/"
+                    },
+                    {
+                      "label": "Admissions",
+                      "value": "/admissions/"
+                    },
+                    {
+                      "label": "Academic calendar",
+                      "value": "/calendar/"
+                    },
+                    {
+                      "label": "Astronomy & observation",
+                      "value": "/campus/astrophysics/"
+                    },
+                    {
+                      "label": "Campus & laboratories",
+                      "value": "/campus/"
+                    },
+                    {
+                      "label": "Career guidance",
+                      "value": "/careers/"
+                    },
+                    {
+                      "label": "Contact & location",
+                      "value": "/contact/"
+                    },
+                    {
+                      "label": "Content & corrections",
+                      "value": "/content-policy/"
+                    },
+                    {
+                      "label": "Download centre",
+                      "value": "/downloads/"
+                    },
+                    {
+                      "label": "Examinations & practicals",
+                      "value": "/examinations/"
+                    },
+                    {
+                      "label": "Media gallery",
+                      "value": "/gallery/"
+                    },
+                    {
+                      "label": "Image credits",
+                      "value": "/image-credits/"
+                    },
+                    {
+                      "label": "Homepage",
+                      "value": "/"
+                    },
+                    {
+                      "label": "Milestones & recognition",
+                      "value": "/milestones/"
+                    },
+                    {
+                      "label": "Voter education in Mawer",
+                      "value": "/news/2024-09-26-voter-education-in-mawer/"
+                    },
+                    {
+                      "label": "Legal awareness reaches the classroom",
+                      "value": "/news/2025-03-11-legal-awareness-reaches-the-classroom/"
+                    },
+                    {
+                      "label": "Students demonstrate irrigation models and vehicle components",
+                      "value": "/news/2025-05-24-students-demonstrate-irrigation-models-and-vehicle-components/"
+                    },
+                    {
+                      "label": "A visit to Qalamabad Police Station",
+                      "value": "/news/2025-07-27-a-visit-to-qalamabad-police-station/"
+                    },
+                    {
+                      "label": "A discussion on national integration",
+                      "value": "/news/2025-09-17-a-discussion-on-national-integration/"
+                    },
+                    {
+                      "label": "Automotive and Agriculture at the Educational Leadership Conclave",
+                      "value": "/news/2025-10-04-automotive-and-agriculture-at-the-educational-leadership-conclave/"
+                    },
+                    {
+                      "label": "School news",
+                      "value": "/news/"
+                    },
+                    {
+                      "label": "Notice board",
+                      "value": "/notices/"
+                    },
+                    {
+                      "label": "Official information",
+                      "value": "/official/"
+                    },
+                    {
+                      "label": "PM SHRI & innovation",
+                      "value": "/pm-shri/"
+                    },
+                    {
+                      "label": "Privacy & external links",
+                      "value": "/privacy/"
+                    },
+                    {
+                      "label": "Class IX resources",
+                      "value": "/resources/class-ix/"
+                    },
+                    {
+                      "label": "Class VI resources",
+                      "value": "/resources/class-vi/"
+                    },
+                    {
+                      "label": "Class VII resources",
+                      "value": "/resources/class-vii/"
+                    },
+                    {
+                      "label": "Class VIII resources",
+                      "value": "/resources/class-viii/"
+                    },
+                    {
+                      "label": "Class X resources",
+                      "value": "/resources/class-x/"
+                    },
+                    {
+                      "label": "Class XI resources",
+                      "value": "/resources/class-xi/"
+                    },
+                    {
+                      "label": "Class XII resources",
+                      "value": "/resources/class-xii/"
+                    },
+                    {
+                      "label": "Student & parent corner",
+                      "value": "/resources/"
+                    },
+                    {
+                      "label": "Search the website",
+                      "value": "/search/"
+                    },
+                    {
+                      "label": "Student life",
+                      "value": "/student-life/"
+                    },
+                    {
+                      "label": "Agriculture",
+                      "value": "/vocational/agriculture/"
+                    },
+                    {
+                      "label": "Automotive Technology",
+                      "value": "/vocational/automotive/"
+                    },
+                    {
+                      "label": "Vocational education",
+                      "value": "/vocational/"
+                    }
+                  ]
+                },
+                {
+                  "label": "Replace page heading",
+                  "name": "heading",
+                  "widget": "string",
+                  "required": false
+                },
+                {
+                  "label": "Replace introductory text",
+                  "name": "intro",
+                  "widget": "text",
+                  "required": false
+                },
+                {
+                  "label": "Replace main page photograph",
+                  "name": "hero_image",
+                  "widget": "image",
+                  "required": false
+                },
+                {
+                  "label": "Main photograph description",
+                  "name": "hero_alt",
+                  "widget": "string",
+                  "required": false
+                },
+                {
+                  "label": "Edit existing content sections",
+                  "name": "existing_sections",
+                  "widget": "list",
+                  "required": false,
+                  "summary": "{{fields.current_heading}}",
+                  "fields": [
+                    {
+                      "label": "Current section heading (copy exactly from the website)",
+                      "name": "current_heading",
+                      "widget": "string"
+                    },
+                    {
+                      "label": "New section heading",
+                      "name": "new_heading",
+                      "widget": "string",
+                      "required": false
+                    },
+                    {
+                      "label": "Replace section's first paragraph",
+                      "name": "new_text",
+                      "widget": "text",
+                      "required": false
+                    },
+                    {
+                      "label": "Replace or add section photo",
+                      "name": "image",
+                      "widget": "image",
+                      "required": false
+                    },
+                    {
+                      "label": "Photo description",
+                      "name": "alt",
+                      "widget": "string",
+                      "required": false
+                    },
+                    {
+                      "label": "Attach PDF",
+                      "name": "pdf",
+                      "widget": "file",
+                      "required": false
+                    },
+                    {
+                      "label": "Add external link (https://)",
+                      "name": "link",
+                      "widget": "string",
+                      "required": false
+                    }
+                  ]
+                },
+                {
+                  "label": "Add content sections",
+                  "name": "blocks",
+                  "widget": "list",
+                  "fields": [
+                    {
+                      "label": "Title",
+                      "name": "title",
+                      "widget": "string"
+                    },
+                    {
+                      "label": "Description (plain text)",
+                      "name": "description",
+                      "widget": "text",
+                      "required": false
+                    },
+                    {
+                      "label": "Upload image",
+                      "name": "image",
+                      "widget": "image",
+                      "required": false
+                    },
+                    {
+                      "label": "Image description for accessibility",
+                      "name": "alt",
+                      "widget": "string",
+                      "required": false
+                    },
+                    {
+                      "label": "Upload PDF (public document only)",
+                      "name": "pdf",
+                      "widget": "file",
+                      "required": false
+                    },
+                    {
+                      "label": "External link (https://)",
+                      "name": "link",
+                      "widget": "string",
+                      "required": false
+                    }
+                  ],
+                  "required": false,
+                  "summary": "{{fields.title}}"
+                }
+              ],
+              "required": false,
+              "summary": "{{fields.page}}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "school",
+      "label": "School Information & Staff",
+      "description": "Edit the homepage hero and school leadership/contact details. Leave the existing information unchanged unless an update is required.",
+      "files": [
+        {
+          "name": "school",
+          "label": "Manage School Information & Staff",
+          "file": "content/cms/school.json",
+          "format": "json",
+          "fields": [
+            {
+              "label": "Homepage headline — first line",
+              "name": "hero_title",
+              "widget": "string"
+            },
+            {
+              "label": "Homepage headline — second line",
+              "name": "hero_subtitle",
+              "widget": "string"
+            },
+            {
+              "label": "Homepage introduction",
+              "name": "hero_intro",
+              "widget": "text"
+            },
+            {
+              "label": "Homepage photograph",
+              "name": "hero_image",
+              "widget": "image"
+            },
+            {
+              "label": "Homepage photo description",
+              "name": "hero_alt",
+              "widget": "string"
+            },
+            {
+              "label": "Homepage photo caption",
+              "name": "hero_caption",
+              "widget": "string"
+            },
+            {
+              "label": "School leadership and staff text",
+              "name": "leadership",
+              "widget": "text"
+            },
+            {
+              "label": "School office email",
+              "name": "email",
+              "widget": "string"
+            },
+            {
+              "label": "Public school office telephone",
+              "name": "phone",
+              "widget": "string",
+              "required": false
+            },
+            {
+              "label": "Postal address",
+              "name": "address",
+              "widget": "text"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

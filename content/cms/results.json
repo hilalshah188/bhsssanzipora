@@ -1,0 +1,38 @@
+{
+  "items": [
+    {
+      "class": "X",
+      "session": "2025",
+      "headline": "90%",
+      "description": "104 students · 28 distinctions",
+      "highest": "96.4%",
+      "image": "/assets/recognition/class-x-results-2025.webp",
+      "alt": "School-issued Class X result poster for 2025, with merit-list details",
+      "caption": "104 students · 90% pass rate · 28 distinctions"
+    },
+    {
+      "class": "XI",
+      "session": "2025–26",
+      "headline": "17",
+      "description": "Students at 90% or above",
+      "highest": "96.4%",
+      "image": "/assets/recognition/class-xi-merit-2025-26.webp",
+      "alt": "School-issued Class XI result poster for 2025–26, with merit-list details",
+      "caption": "17 merit entries at 90% or above"
+    },
+    {
+      "class": "XII",
+      "session": "2025",
+      "headline": "86%",
+      "description": "106 students · 60+ distinctions",
+      "highest": "95.2%",
+      "image": "/assets/recognition/class-xii-results-2025.webp",
+      "alt": "School-issued Class XII result poster for 2025, with merit-list details",
+      "caption": "106 students · 86% pass rate · 60+ distinctions"
+    }
+  ],
+  "baseline": 488,
+  "enrolment": 696,
+  "enrolment_date": "November 2026",
+  "enrolment_year": 2026
+}
