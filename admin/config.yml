@@ -783,6 +783,56 @@
                   "required": false
                 },
                 {
+                  "label": "Edit existing content sections",
+                  "name": "existing_sections",
+                  "widget": "list",
+                  "required": false,
+                  "summary": "{{fields.current_heading}}",
+                  "fields": [
+                    {
+                      "label": "Current section heading (copy exactly from the website)",
+                      "name": "current_heading",
+                      "widget": "string"
+                    },
+                    {
+                      "label": "New section heading",
+                      "name": "new_heading",
+                      "widget": "string",
+                      "required": false
+                    },
+                    {
+                      "label": "Replace section's first paragraph",
+                      "name": "new_text",
+                      "widget": "text",
+                      "required": false
+                    },
+                    {
+                      "label": "Replace or add section photo",
+                      "name": "image",
+                      "widget": "image",
+                      "required": false
+                    },
+                    {
+                      "label": "Photo description",
+                      "name": "alt",
+                      "widget": "string",
+                      "required": false
+                    },
+                    {
+                      "label": "Attach PDF",
+                      "name": "pdf",
+                      "widget": "file",
+                      "required": false
+                    },
+                    {
+                      "label": "Add external link (https://)",
+                      "name": "link",
+                      "widget": "string",
+                      "required": false
+                    }
+                  ]
+                },
+                {
                   "label": "Add content sections",
                   "name": "blocks",
                   "widget": "list",
