@@ -115,3 +115,13 @@ document.querySelectorAll('[data-school-reel]').forEach(button=>{
     if(path==='/search/'){const entries=[...n.map(x=>({...x,url:'/notices/'})),...m.map(x=>({...x,url:'/resources/class-'+clean(x.class).toLowerCase()+'/'})),...events.map(x=>({...x,url:'/news/'})),...docs.map(x=>({...x,url:'/downloads/'})),...g.map(x=>({...x,url:'/gallery/'}))];if(Array.isArray(globalThis.schoolSearch)){globalThis.schoolSearch.push(...entries.filter(x=>clean(x.title)).map(x=>({title:x.title,desc:clean(x.description),text:[x.category,x.subject,x.class].map(clean).join(' '),url:x.url})));const input=document.querySelector('#terms');if(input?.value)input.dispatchEvent(new Event('input'));}}
   }).catch(e=>console.warn('School content could not be displayed',e));
 })();
+
+/* Website development credit, shared by all public pages. */
+(() => {
+  const bar = document.querySelector('.utility');
+  if (!bar || bar.querySelector('.developer-credit')) return;
+  const credit = document.createElement('p');
+  credit.className = 'developer-credit';
+  credit.textContent = "Website Designed & Developed by Er. Hilal Ahmad Shah";
+  bar.append(credit);
+})();
