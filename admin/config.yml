@@ -376,7 +376,7 @@
     {
       "name": "news",
       "label": "News, Events & Achievements",
-      "description": "Add reports and event pictures; select where to display them in addition to the News page.",
+      "description": "Add reports and event pictures. Every item automatically gets a dedicated, shareable event webpage and appears in the Updates menu.",
       "files": [
         {
           "name": "news",
@@ -393,6 +393,12 @@
                   "label": "Title",
                   "name": "title",
                   "widget": "string"
+                },
+                {
+                  "label": "Page URL slug (optional; leave blank to generate it from the title)",
+                  "name": "slug",
+                  "widget": "string",
+                  "required": false
                 },
                 {
                   "label": "Date",
